@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  
+  <!-- НОВОЕ НАЗВАНИЕ ВКЛАДКИ: ADLOCK Beta -->
+  <title>ADLOCK Beta</title>
+  
+  <!-- ФАВИКОН (иконка вкладки) по вашему изображению -->
+  <!-- Иконка должна лежать в той же папке, что и HTML файл, с именем favicon.png -->
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <!-- Альтернативный вариант для .ico (раскомментируйте если нужно):
+  <link rel="icon" type="image/x-icon" href="favicon.ico"> -->
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.4;
+      transition: background-color 0.25s ease, color 0.2s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ===== ТЁМНАЯ ТЕМА (ЧЁРНО-БЕЛАЯ) ===== */
+    body.dark {
+      background-color: #000000;
+      color: #f5f5f5;
+    }
+    body.dark .navbar {
+      background-color: #0a0a0a;
+      border-color: #222;
+    }
+    body.dark .btn-primary {
+      background: #ffffff;
+      color: #000000;
+    }
+    body.dark .btn-primary:hover {
+      background: #e6e6e6;
+      transform: translateY(-2px);
+    }
+    body.dark .badge-beta {
+      background: #ffffff;
+      color: #000000;
+    }
+    body.dark .founder-card {
+      background: #0a0a0a;
+      border: 1px solid #2c2c2c;
+    }
+    body.dark .lang-switch {
+      background: #1a1a1a;
+      border-color: #444;
+    }
+    body.dark .beta-footer {
+      border-top-color: #222;
+    }
+
+    /* ===== СВЕТЛАЯ ТЕМА (БЕЛО-ЧЁРНАЯ) ===== */
+    body.light {
+      background-color: #ffffff;
+      color: #111111;
+    }
+    body.light .navbar {
+      background-color: #f8f8f8;
+      border-color: #eaeaea;
+    }
+    body.light .btn-primary {
+      background: #000000;
+      color: #ffffff;
+    }
+    body.light .btn-primary:hover {
+      background: #2c2c2c;
+    }
+    body.light .badge-beta {
+      background: #000000;
+      color: #ffffff;
+    }
+    body.light .founder-card {
+      background: #fcfcfc;
+      border: 1px solid #eaeaea;
+    }
+    body.light .lang-switch {
+      background: #f0f0f0;
+      border-color: #ccc;
+    }
+    body.light .beta-footer {
+      border-top-color: #eaeaea;
+    }
+
+    /* общие стили */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    
+    /* Шапка: логотип строго слева */
+    .navbar {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .beta-tag-header {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 40px;
+      background: rgba(128,128,128,0.2);
+    }
+    body.dark .beta-tag-header { background: #2a2a2a; color: #ccc; }
+    body.light .beta-tag-header { background: #ececec; color: #333; }
+
+    /* круглые кнопки */
+    .theme-toggle-btn {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: #111;
+      border: 1px solid #444;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      font-size: 26px;
+      backdrop-filter: blur(6px);
+      transition: transform 0.2s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    body.light .theme-toggle-btn {
+      background: #f0f0f0;
+      border-color: #ccc;
+    }
+    .theme-toggle-btn:hover { transform: scale(1.05); }
+
+    /* переключатель языка — RU / EN текстом */
+    .lang-switch {
+      position: fixed;
+      bottom: 28px;
+      left: 28px;
+      background: #111;
+      backdrop-filter: blur(8px);
+      border: 1px solid #444;
+      border-radius: 50px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      z-index: 1000;
+      transition: 0.2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .lang-switch:hover { transform: scale(1.02); opacity: 0.9; }
+    .lang-option {
+      transition: opacity 0.2s;
+    }
+    .lang-option.active {
+      opacity: 1;
+    }
+    .lang-option:not(.active) {
+      opacity: 0.4;
+    }
+
+    /* центральный hero */
+    .hero-center {
+      text-align: center;
+      margin: 5rem 0 2rem;
+      width: 100%;
+    }
+    .hero-center h1 {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.2rem;
+      line-height: 1.2;
+    }
+    .hero-center p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      margin: 0 auto 1.8rem;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+    .badge-beta {
+      display: inline-block;
+      padding: 0.3rem 1rem;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    /* увеличенная кнопка */
+    .btn-primary {
+      padding: 1rem 2.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* секция Project Team */
+    .team-section {
+      width: 100%;
+      margin: 2rem 0 3rem;
+    }
+    .team-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+    
+    /* карточка основателя (центр) */
+    .founder-center {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+    }
+    .founder-card {
+      max-width: 500px;
+      width: 100%;
+      padding: 2rem;
+      border-radius: 1.8rem;
+      text-align: center;
+    }
+    .founder-name {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 0.25rem;
+    }
+    .founder-handle {
+      font-size: 1rem;
+      font-family: monospace;
+      opacity: 0.6;
+      margin-bottom: 1rem;
+    }
+    .founder-bio {
+      font-size: 1rem;
+      line-height: 1.5;
+      margin: 1rem 0;
+    }
+
+    /* ГИГАНТСКИЙ ADLOCK ВНИЗУ — без верхней линии */
+    .giant-footer {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      margin-top: 2rem;
+    }
+    .giant-logo {
+      font-size: clamp(3rem, 12vw, 7rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      opacity: 0.9;
+    }
+
+    /* маленькая плашка бета внизу */
+    .beta-footer {
+      text-align: center;
+      padding: 1.5rem 2rem 1rem;
+      border-top: 1px solid;
+      margin-top: 1rem;
+    }
+    .beta-badge-footer {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      background: rgba(128,128,128,0.15);
+      letter-spacing: 0.5px;
+    }
+    .footer-copyright {
+      text-align: center;
+      font-size: 0.7rem;
+      opacity: 0.6;
+      padding: 0.5rem 2rem 2rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.6s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 800px) {
+      .container { padding: 0 1.5rem; }
+      .navbar { padding: 1rem 1.5rem; }
+      .hero-center { margin: 3rem 0 1.5rem; }
+      .team-title { font-size: 1.5rem; }
+      .lang-switch { bottom: 20px; left: 20px; padding: 6px 14px; }
+      .theme-toggle-btn { bottom: 20px; right: 20px; width: 48px; height: 48px; }
+      .btn-primary { padding: 0.9rem 2rem; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="theme-toggle-btn" id="themeSwitcher">🌙</div>
+  <div class="lang-switch" id="langSwitch">
+    <span class="lang-option" id="langRu">RU</span>
+    <span class="lang-option" id="langEn">EN</span>
+  </div>
+
+  <!-- Шапка: логотип строго слева -->
+  <div class="navbar">
+    <div class="logo">
+      ADLOCK
+      <span class="beta-tag-header" data-key="beta_tag">Beta</span>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="hero-center fade-up">
+      <div class="badge-beta" data-key="beta_badge">⚡ BETA ⚡</div>
+      <h1>SEARCH FOR A TEAMMATE</h1>
+      <p data-key="hero_desc">ADLOCK — это сообщество для поиска твоего напарника, компаньона, тиммейта или тиммейтов, мы предоставляем как СНГ сегменту так и англоязычному сегменту искать единомышленников на нашем сервере, присоединяйся! (Beta - временно частное сообщество)</p>
+      <button class="btn-primary" id="applyNowBtn" data-key="apply_btn">Подать заявку</button>
+    </div>
+
+    <!-- Project Team + Xexside -->
+    <div class="team-section fade-up">
+      <div class="team-title" data-key="team_title">Project Team</div>
+      <div class="founder-center">
+        <div class="founder-card">
+          <div class="founder-name">Xexside</div>
+          <div class="founder-handle">@xexside</div>
+          <div class="founder-bio" data-key="founder_bio">Founder</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Гигантский ADLOCK -->
+  <div class="giant-footer">
+    <div class="giant-logo">ADLOCK</div>
+  </div>
+
+  <!-- Маленькая плашка Beta + копирайт -->
+  <div class="beta-footer">
+    <div class="beta-badge-footer">BETA</div>
+  </div>
+  <div class="footer-copyright">© 2026 ADLOCK Community</div>
+
+  <script>
+    (function() {
+      // --- ТЕМА (DARK/LIGHT) ---
+      const body = document.body;
+      const themeBtn = document.getElementById('themeSwitcher');
+      function setTheme(theme) {
+        if (theme === 'light') {
+          body.classList.remove('dark'); body.classList.add('light');
+          themeBtn.innerHTML = '🌙';
+          localStorage.setItem('adlockTheme', 'light');
+        } else {
+          body.classList.remove('light'); body.classList.add('dark');
+          themeBtn.innerHTML = '☀️';
+          localStorage.setItem('adlockTheme', 'dark');
+        }
+      }
+      const savedTheme = localStorage.getItem('adlockTheme');
+      if (savedTheme === 'light') setTheme('light');
+      else setTheme('dark');
+      themeBtn.addEventListener('click', () => {
+        if (body.classList.contains('dark')) setTheme('light');
+        else setTheme('dark');
+        themeBtn.style.transform = 'scale(0.92)';
+        setTimeout(() => { themeBtn.style.transform = ''; }, 150);
+      });
+
+      // --- ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА (RU / EN текстом) ---
+      const translations = {
+        ru: {
+          beta_tag: "Beta",
+          beta_badge: "⚡ BETA ⚡",
+          hero_desc: "ADLOCK — это сообщество для поиска твоего напарника, компаньона, тиммейта или тиммейтов, мы предоставляем как СНГ сегменту так и англоязычному сегменту искать единомышленников на нашем сервере, присоединяйся! (Beta - временно частное сообщество)",
+          apply_btn: "Подать заявку",
+          team_title: "Project Team",
+          founder_bio: "Founder"
+        },
+        en: {
+          beta_tag: "Beta",
+          beta_badge: "⚡ BETA ⚡",
+          hero_desc: "ADLOCK is a community to find your partner, companion, teammate or teammates. We provide both CIS and English-speaking segments to find like-minded people on our server, join us! (Beta - temporarily private community)",
+          apply_btn: "Apply now",
+          team_title: "Project Team",
+          founder_bio: "Founder"
+        }
+      };
+      let currentLang = 'ru';
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const strings = translations[lang];
+        document.querySelectorAll('[data-key]').forEach(el => {
+          const key = el.getAttribute('data-key');
+          if (strings[key]) el.innerText = strings[key];
+        });
+        const ruOpt = document.getElementById('langRu');
+        const enOpt = document.getElementById('langEn');
+        if (lang === 'ru') {
+          ruOpt.classList.add('active');
+          enOpt.classList.remove('active');
+        } else {
+          ruOpt.classList.remove('active');
+          enOpt.classList.add('active');
+        }
+        const applyBtn = document.getElementById('applyNowBtn');
+        if (applyBtn) applyBtn.innerText = strings.apply_btn;
+      }
+      const langSwitch = document.getElementById('langSwitch');
+      langSwitch.addEventListener('click', () => {
+        const newLang = currentLang === 'ru' ? 'en' : 'ru';
+        applyLanguage(newLang);
+        localStorage.setItem('adlockLang', newLang);
+      });
+      const savedLang = localStorage.getItem('adlockLang');
+      if (savedLang === 'en') applyLanguage('en');
+      else applyLanguage('ru');
+
+      // --- OAuth2 и форма заявки ---
+      const clientId = "1496238060457951482";
+      const redirectUri = encodeURIComponent(window.location.href);
+      const oAuthUrl = `https://discord.com/oauth2/authorize?client_id=${clientId}&redirect_uri=${redirectUri}&response_type=code&scope=identify%20guilds.join`;
+      
+      function showApplicationForm() {
+        const modalHtml = `
+          <div id="applyModal" style="position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); backdrop-filter:blur(6px); z-index:10000; display:flex; align-items:center; justify-content:center;">
+            <div style="background:${body.classList.contains('dark') ? '#111' : '#fff'}; border-radius:2rem; max-width:500px; width:90%; padding:2rem; border:1px solid #5865f2;">
+              <h3 style="margin-bottom:1rem;">${currentLang === 'ru' ? 'Зачем вы хотите присоединиться к нашему сообществу?' : 'Why do you want to join our community?'}</h3>
+              <textarea id="applyReason" rows="4" style="width:100%; padding:0.8rem; border-radius:1rem; background:${body.classList.contains('dark') ? '#222' : '#f0f0f0'}; color:inherit; border:1px solid #5865f2;" placeholder="${currentLang === 'ru' ? 'Напишите пару слов о себе и мотивации...' : 'Tell us about yourself and motivation...'}"></textarea>
+              <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button id="submitApplicationBtn" style="flex:1; background:#5865f2; color:white; border:none; padding:0.8rem; border-radius:2rem; font-weight:bold; cursor:pointer;">${currentLang === 'ru' ? 'Отправить заявку' : 'Submit application'}</button>
+                <button id="closeModalBtn" style="background:transparent; border:1px solid; border-radius:2rem; padding:0.8rem; cursor:pointer;">${currentLang === 'ru' ? 'Закрыть' : 'Close'}</button>
+              </div>
+            </div>
+          </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        document.getElementById('closeModalBtn')?.addEventListener('click', () => document.getElementById('applyModal')?.remove());
+        document.getElementById('submitApplicationBtn')?.addEventListener('click', () => {
+          const reason = document.getElementById('applyReason')?.value || '';
+          alert(currentLang === 'ru' ? '✅ Заявка отправлена! Мы рассмотрим её и свяжемся с вами в Discord.' : '✅ Application sent! We will review and contact you on Discord.');
+          document.getElementById('applyModal')?.remove();
+        });
+      }
+      
+      const applyBtn = document.getElementById('applyNowBtn');
+      if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+          window.location.href = oAuthUrl;
+        });
+      }
+      
+      const urlParams = new URLSearchParams(window.location.search);
+      if (urlParams.has('code')) {
+        setTimeout(() => showApplicationForm(), 500);
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }
+      
+      // Fade-up observer
+      const fades = document.querySelectorAll('.fade-up');
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+      }, { threshold: 0.15 });
+      fades.forEach(el => obs.observe(el));
+    })();
+  </script>
+</body>
+</html>
